@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animated Cake</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: linear-gradient(to right, #ffdee9, #b5fffc);
+      font-family: 'Arial', sans-serif;
+    }
+
+    h1 {
+      font-size: 2em;
+      color: #ff1493;
+      margin-top: 30px;
+    }
+
+    .cake {
+      position: relative;
+      width: 220px;
+      height: 150px;
+      background: #f9c;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .candle {
+      position: absolute;
+      top: -40px;
+      width: 15px;
+      height: 40px;
+      background: #fff;
+      border-radius: 3px;
+      cursor: pointer;
+    }
+
+    .flame {
+      position: absolute;
+      top: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 15px;
+      height: 20px;
+      background: radial-gradient(circle, #ff0 0%, #f90 60%, transparent 80%);
+      border-radius: 50%;
+      animation: flicker 0.15s infinite alternate;
+    }
+
+    .blown-out {
+      animation: fadeOut 0.5s forwards;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 1; }
+      to { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+    }
+
+    @keyframes fadeOut {
+      from { opacity: 1; transform: translateX(-50%) scale(1); }
+      to { opacity: 0; transform: translateX(-50%) scale(0.5); }
+    }
+  </style>
+</head>
+<body>
+  <div class="cake" id="cake"></div>
+  <h1>Happy Birthday Sargun, I Love You</h1>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const cake = document.getElementById("cake");
+      const totalCandles = 3;
+
+      for (let i = 0; i < totalCandles; i++) {
+        const candle = document.createElement("div");
+        candle.className = "candle";
+        const leftPercent = (i + 1) / (totalCandles + 1) * 100;
+        candle.style.left = leftPercent + "%";
+        candle.style.transform = "translateX(-50%)";
+
+        const flame = document.createElement("div");
+        flame.className = "flame";
+
+        flame.addEventListener("click", () => {
+          flame.classList.add("blown-out");
+        });
+
+        candle.appendChild(flame);
+        cake.appendChild(candle);
+      }
+
+      document.addEventListener("keydown", (e) => {
+        if (e.code === "Space") {
+          document.querySelectorAll(".flame").forEach(flame => {
+            flame.classList.add("blown-out");
+          });
+        }
+      });
+
+      console.log("🎂 Happy Birthday Sargun! 3 interactive candles added.");
+    });
+  </script>
+</body>
+</html>
